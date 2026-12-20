@@ -84,7 +84,7 @@ The project's own scripts and documents are under the [MIT License](LICENSE). Th
 
 Independent hobby project, **not affiliated with, sponsored or endorsed by** Apple, HP, Intel, NVIDIA or any other company named here. Names, trademarks and the product picture identify hardware, software and compatibility targets only. Obtain Mac OS X legally and follow its license terms and hardware restrictions; a purchased copy does not by itself lift those restrictions. This project does not supply Apple software or grant permission to use it on hardware its license excludes.
 
-See also [CONTRIBUTING.md](CONTRIBUTING.md) and [SECURITY.md](SECURITY.md). Never attach full logs, serial numbers, Wi-Fi profiles, disk images or Apple files to an issue.
+See also [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) and [SECURITY.md](SECURITY.md). Never attach full logs, serial numbers, Wi-Fi profiles, disk images or Apple files to an issue.
 
 ## 🙏 Acknowledgements
 
