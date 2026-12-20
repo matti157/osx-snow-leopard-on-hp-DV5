@@ -1,0 +1,3 @@
+* text=auto eol=lf
+*.aml binary
+*.sha256 text eol=lf
