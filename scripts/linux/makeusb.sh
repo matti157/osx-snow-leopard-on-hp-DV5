@@ -1,9 +1,8 @@
 #!/usr/bin/env bash
 # makeusb.sh — build the Snow Leopard installer USB stick for the HP Pavilion dv5-1170el from Linux.
 #
-# STATUS: derived from the private prototype that produced a working installation (see CHANGELOG),
-# but THIS independent version has not yet been run end-to-end on a real stick. Treat the first
-# run as a test and keep the stick's data expendable.
+# STATUS: tested end to end by the project owner on a real stick (HP Pavilion dv5-1170el, 2026-12-20).
+# The stick is ERASED: keep its data expendable.
 #
 # What it does (details in docs/INSTALL.md):
 #   * lets you choose the USB device by number from a list (the device is ERASED)
@@ -384,4 +383,3 @@ sync; blockdev --flushbufs "$DEVICE" || true
 echo
 lsblk -o NAME,SIZE,FSTYPE,LABEL "$DEVICE"
 info "Done. The stick is ready: see docs/INSTALL.md, step 'Boot the laptop from the stick'."
-echo "    This independent script has not been hardware-tested end to end; please report your result."

@@ -68,7 +68,7 @@ Package names can differ slightly between releases; the script prints the Debian
 
 What the script does for you: writes the install media, removes the "this installer only runs on certain iMacs" check from that copy, adds the bootloader (Clover), the patched ACPI table, the kexts and the Combo Update, and sets up the install scripts. Your original ISO and `.dmg` are never changed. The Clover files, kexts and DSDT come from this repository and are verified against checksums.
 
-> **Status:** this script is an independent rewrite of a prototype that produced a working stick. The rewrite has **not yet been confirmed end to end** (untested). Use a stick whose contents you can lose and report any problem.
+> **Status:** the whole procedure (stick, install, 10.6.8 update, first boot) was tested end to end on an HP Pavilion dv5-1170el. Use a stick whose contents you can lose, and report any problem on other machines.
 
 Stick layout, for the curious: partition 1 = install media (HFS+), partition 2 = `CLOVER` (FAT32, bootable), partition 3 = `DV5DATA` (FAT32: Combo Update, kexts, scripts).
 
@@ -96,7 +96,7 @@ Good to know:
    bash /Volumes/DV5DATA/installdv5.sh
    ```
    The first command must list `DV5DATA` and `Macintosh HD`.
-3. The script runs by itself and asks nothing. It applies the 10.6.8 update, installs the drivers, fixes the optical drive, rebuilds the kext cache and installs Clover on the internal disk, saving the original boot sectors first. It took about 5 minutes in the prototype (**untested** as a single run in this form). Keep its output on screen until it says it is finished.
+3. The script runs by itself and asks nothing. It applies the 10.6.8 update, installs the drivers, fixes the optical drive, rebuilds the kext cache and installs Clover on the internal disk, saving the original boot sectors first. It takes about 5 minutes. Keep its output on screen until it says it is finished.
 
 ## 6. First boot
 
