@@ -50,7 +50,7 @@ Tested on one machine: **HP Pavilion dv5-1170el, BIOS F.21** (Intel CPU + NVIDIA
 
 Full guide with every detail: **[docs/INSTALL.md](docs/INSTALL.md)**. If something goes wrong: **[docs/TROUBLESHOOTING.md](docs/TROUBLESHOOTING.md)**.
 
-> ⚠️ **Status:** the install flow worked on the test machine with a prototype of the stick builder. This cleaned-up version of `makeusb.sh` and the one-shot `installdv5.sh` have **not yet been run end to end** (untested). Use a stick you can lose, and an internal disk you can erase.
+> ✅ **Status:** the whole procedure (stick, installation, 10.6.8 update, first boot from the internal disk) was tested end to end on an HP Pavilion dv5-1170el. Even so, the scripts **erase disks**: use a stick you can lose and an internal disk you can erase.
 
 ## 🧩 Other dv5 laptops
 
