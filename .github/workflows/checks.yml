@@ -1,0 +1,26 @@
+name: checks
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  checks:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Shell syntax
+        run: |
+          for f in scripts/linux/*.sh scripts/installer/*.sh tools/*.sh; do bash -n "$f"; done
+      - name: shellcheck
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq shellcheck
+          shellcheck -x scripts/linux/*.sh scripts/installer/*.sh tools/*.sh
+      - name: Python 3 helpers compile
+        run: python3 -m py_compile scripts/linux/*.py tools/*.py
+      - name: Python 2.6 compatibility of Mac-side code (static check)
+        run: python3 tools/check_py26.py scripts/installer/prepareefi.py scripts/installer/postinstalldv5.sh
+      - name: Private data scan
+        run: tools/checkprivatedata.sh
+      - name: Manifests
+        run: grep -c . config/clover-r5176.sha256 config/kexts.sha256

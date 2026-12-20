@@ -1,0 +1,9 @@
+__pycache__/
+*.pyc
+.cache/
+*.img
+*.dmg
+*.iso
+*.log
+*.orig-dv5
+.work.*/
