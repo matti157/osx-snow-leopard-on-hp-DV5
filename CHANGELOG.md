@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+* **Sleep hang fixed**: the HP BIOS declares the sixth USB 1.1 controller (`UHC5`) at PCI address 1A.2, but the hardware is at 1D.3. The DSDT now has the right address. Verified on the dv5-1170el with OS X 10.7.5 (sleep, wake by power button and by timer); **not yet retested** on 10.6.8. See `docs/HP-BIOS-USB-SLEEP-BUG.md`.
 * Wi-Fi driver replaced by `WiFiHpDV5Intel5XXXWithButton` 2.0.0. **Not retested** on 10.6.8.
 * `postinstalldv5.sh` moves any other driver for the Wi-Fi card (PCI 8086:4237) from the Extensions folder to its rollback folder.
 * Initial public-oriented rewrite of a private prototype that installed Mac OS X 10.6.6 and 10.6.8 on an HP Pavilion dv5-1170el on 2026-12-20.

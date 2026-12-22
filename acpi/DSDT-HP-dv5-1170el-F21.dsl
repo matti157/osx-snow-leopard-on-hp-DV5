@@ -11,7 +11,7 @@
  *     Signature        "DSDT"
  *     Length           0x0000BBAD (48045)
  *     Revision         0x01 **** 32-bit table (V1), no 64-bit math support
- *     Checksum         0x62
+ *     Checksum         0x5E
  *     OEM ID           "HPQOEM"
  *     OEM Table ID     "SLIC-MPC"
  *     OEM Revision     0x00000001 (1)
@@ -6893,7 +6893,7 @@ DefinitionBlock ("", "DSDT", 1, "HPQOEM", "SLIC-MPC", 0x00000001)
 
             Device (UHC5)
             {
-                Name (_ADR, 0x001A0002)  // _ADR: Address
+                Name (_ADR, 0x001D0003)  // _ADR: Address
             }
 
             Device (EHC2)

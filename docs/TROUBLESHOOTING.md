@@ -45,7 +45,15 @@ Nothing is written to the internal EFI/boot sectors until the final step, and th
 Replace the internal EFI's `/boot` file with the boot6 file from the stick's CLOVER partition. This is the only intended difference between the two Clover setups.
 
 ## Sleep or wake hangs the machine
-Known and unresolved. After sleeping, the screen goes off and the fan keeps running. Set *Computer sleep* to Never. Do not use hibernation modes.
+Fixed. The screen went off, the fan kept running and only a forced power-off helped. The cause is a wrong USB controller address in the HP BIOS, corrected in the DSDT of this repository: see [HP-BIOS-USB-SLEEP-BUG.md](HP-BIOS-USB-SLEEP-BUG.md).
+
+If you installed with an older version of this repository, you still have the old DSDT: follow [Update an existing installation](HP-BIOS-USB-SLEEP-BUG.md#update-an-existing-installation). To check which one is in use, run this in Terminal:
+
+```sh
+ioreg -p IOACPIPlane -w0 | grep UHC5
+```
+
+`UHC5@1d0003` is the corrected table, `UHC5@1a0002` the old one.
 
 ## Optical drive is not recognised or cannot burn
 The post-install script patches one byte of `IOAHCISerialATAPI` in your own copy of the system file. If the patch reports a different checksum than expected, the script leaves the file alone.
