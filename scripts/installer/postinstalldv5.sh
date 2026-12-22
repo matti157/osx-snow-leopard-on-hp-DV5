@@ -24,7 +24,7 @@ SYNC=$(command -v sync || true)
 [ -n "$SYNC" ] || SYNC="$TARGET/bin/sync"
 [ -x "$SYNC" ] || { echo "sync is not available: nothing was changed"; exit 1; }
 diskutil info -plist "$TARGET" | run_python -c 'import plistlib,sys; d=plistlib.readPlistFromString(sys.stdin.read()); expected="/Volumes/Macintosh HD"; assert d.get("MountPoint")==expected and d.get("VolumeName")=="Macintosh HD", "The volume must be Macintosh HD mounted at /Volumes/Macintosh HD"; assert not d.get("ReadOnlyVolume"), "Target volume is read-only"; print("Volume mounted:",d.get("DeviceIdentifier"))' || exit 1
-KEXTS="FakeSMC VoodooPS2Controller VoodooHDA ACPIBatteryManager ACPISensors CPUSensors GPUSensors JMicronSDHC AirportItlwm"
+KEXTS="FakeSMC VoodooPS2Controller VoodooHDA ACPIBatteryManager ACPISensors CPUSensors GPUSensors JMicronSDHC WiFiHpDV5Intel5XXXWithButton"
 for k in $KEXTS; do
   [ -f "$DATA/KEXT/$k.kext/Contents/Info.plist" ] || { echo "Missing kext: $k.kext"; exit 1; }
   run_python - "$DATA/KEXT/$k.kext" <<'PY'
@@ -65,6 +65,17 @@ echo "Rollback backup: $BACKUP"
 run_python - "$DATA/KEXT" "$EXT" "$BACKUP" $KEXTS <<'PY'
 import hashlib, os, shutil, sys
 source, target, backup = sys.argv[1:4]
+# Move away every installed kext that matches the Wi-Fi card (PCI 8086:4237),
+# so that an earlier driver cannot compete with the new one.
+for entry in sorted(os.listdir(target)):
+    plist = os.path.join(target, entry, 'Contents', 'Info.plist')
+    if not entry.endswith('.kext') or not os.path.isfile(plist):
+        continue
+    with open(plist, 'rb') as f:
+        if '0x42378086' not in f.read().lower():
+            continue
+    os.rename(os.path.join(target, entry), os.path.join(backup, entry))
+    print('Previous Wi-Fi driver moved to the backup: ' + entry)
 for name in sys.argv[4:]:
     src = os.path.join(source, name + '.kext')
     dst = os.path.join(target, name + '.kext')

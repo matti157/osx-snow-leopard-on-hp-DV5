@@ -9,7 +9,7 @@ The nine kernel extensions in `kexts/` and the DSDT in `acpi/` are **bundled for
 | VoodooPS2Controller | RehabMan 2018-1008 | https://github.com/RehabMan/OS-X-Voodoo-PS2-Controller | Keyboard and touchpad |
 | VoodooHDA | 2.8.9 | https://sourceforge.net/projects/voodoohda/ | Audio |
 | ACPIBatteryManager | RehabMan 2013-1205 | https://code.google.com/archive/p/osx-voodoo-battery (archive) | Battery (untested) |
-| AirportItlwm (project build) | 1.0.1 | https://github.com/matti157/hp-dv5-osx-intel-wifi-airport-with-touch-button | Wi-Fi |
+| WiFiHpDV5Intel5XXXWithButton (project build) | 2.0.0 | https://github.com/matti157/hp-dv5-osx-intel-wifi-airport-with-touch-button | Wi-Fi |
 | JMicronSDHC (project build) | 1.0.0 | https://github.com/matti157/hp-dv5-jmicron-sdhc-osx | SD card reader |
 
 `acpi/DSDT-HP-dv5-1170el-F21.aml`: derivative of the HP BIOS F.21 DSDT (see docs/ACPI.md).

@@ -19,7 +19,7 @@ Tested on one machine: **HP Pavilion dv5-1170el, BIOS F.21** (Intel CPU + NVIDIA
 | Audio | ✅ Works |
 | Keyboard and touchpad | ✅ Works |
 | USB ports | ✅ Works |
-| Wi-Fi (Intel 5100) and wireless touch button | ✅ Works ([driver repo](https://github.com/matti157/hp-dv5-osx-intel-wifi-airport-with-touch-button)) |
+| Wi-Fi (Intel 5100) and wireless touch button | 🧪 Driver 2.0.0 is the 1.0.1 code renamed, not yet retested on 10.6.8 ([driver repo](https://github.com/matti157/hp-dv5-osx-intel-wifi-airport-with-touch-button)) |
 | SD card reader (JMicron) | ✅ Works ([driver repo](https://github.com/matti157/hp-dv5-jmicron-sdhc-osx)) |
 | Optical drive | ✅ Works |
 | Sensors, CPU power management | ✅ Works |
@@ -63,7 +63,7 @@ Probably compatible with the other **dv5 laptops with Intel CPU + NVIDIA graphic
 | `scripts/linux/` | `makeusb.sh` builds the stick, plus its helpers |
 | `scripts/installer/` | the scripts that run on the dv5 from the installer Terminal |
 | **`acpi/`** | **the patched DSDT for the dv5-1170el (BIOS F.21)** |
-| `kexts/` | the nine tested kernel extensions |
+| `kexts/` | the nine kernel extensions |
 | `clover/` | the official, unmodified Clover r5176 archive |
 | `config/` | Clover configurations and checksum lists |
 | `docs/` | installation guide, troubleshooting, ACPI notes |
@@ -89,5 +89,5 @@ See also [CONTRIBUTING.md](CONTRIBUTING.md), [CODE_OF_CONDUCT.md](CODE_OF_CONDUC
 ## 🙏 Acknowledgements
 
 * The [Clover](https://sourceforge.net/projects/cloverefiboot/) developers (Slice and the Clover team): their official r5176 release is bundled unmodified for convenience and preservation.
-* The authors of FakeSMC / HWSensors, VoodooHDA, VoodooPS2Controller and ACPIBatteryManager (RehabMan), and of itlwm / AirportItlwm and VoodooSDHCI, whose work the project's kexts build on.
+* The authors of FakeSMC / HWSensors, VoodooHDA, VoodooPS2Controller and ACPIBatteryManager (RehabMan), and of itlwm and VoodooSDHCI, whose work the project's kexts build on.
 * Mattia: project integration and all hardware testing; development assisted by AI coding tools.

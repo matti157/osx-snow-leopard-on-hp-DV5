@@ -15,7 +15,7 @@ PY="$TARGET/System/Library/Frameworks/Python.framework/Versions/2.6/Resources/Py
 run_python() { DYLD_FRAMEWORK_PATH="$TARGET/System/Library/Frameworks" "$PY" "$@"; }
 run_python -c 'import plistlib,subprocess' || exit 1
 run_python "$DATA/prepareefi.py" --check-only || exit 1
-for k in FakeSMC VoodooPS2Controller VoodooHDA ACPIBatteryManager ACPISensors CPUSensors GPUSensors JMicronSDHC AirportItlwm; do
+for k in FakeSMC VoodooPS2Controller VoodooHDA ACPIBatteryManager ACPISensors CPUSensors GPUSensors JMicronSDHC WiFiHpDV5Intel5XXXWithButton; do
   [ -f "$DATA/KEXT/$k.kext/Contents/Info.plist" ] || { echo "DV5DATA is incomplete: $k.kext is missing"; exit 1; }
 done
 [ -f "$DATA/UPDATE-10.6.8/MacOSXUpdCombo10.6.8.pkg" ] || { echo "The 10.6.8 Combo Update is missing"; exit 1; }
