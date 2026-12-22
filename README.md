@@ -23,7 +23,7 @@ Tested on one machine: **HP Pavilion dv5-1170el, BIOS F.21** (Intel CPU + NVIDIA
 | SD card reader (JMicron) | ✅ Works ([driver repo](https://github.com/matti157/hp-dv5-jmicron-sdhc-osx)) |
 | Optical drive | ✅ Works |
 | Sensors, CPU power management | ✅ Works |
-| **Sleep / suspend** | ❌ **Does not work**: the screen turns off and the machine hangs. Set *Computer sleep* to Never. |
+| **Sleep / wake** | ✅ **Fixed**: the hang came from [an error in the HP BIOS](docs/HP-BIOS-USB-SLEEP-BUG.md), corrected in the DSDT. Verified on this laptop with OS X 10.7.5, to be retested on 10.6.8 |
 | Brightness keys, HDMI | ✅ Works |
 | Battery | ❔ Not tested (the test unit had no battery) |
 
@@ -66,15 +66,15 @@ Probably compatible with the other **dv5 laptops with Intel CPU + NVIDIA graphic
 | `kexts/` | the nine kernel extensions |
 | `clover/` | the official, unmodified Clover r5176 archive |
 | `config/` | Clover configurations and checksum lists |
-| `docs/` | installation guide, troubleshooting, ACPI notes |
+| `docs/` | installation guide, troubleshooting, ACPI notes, the HP BIOS sleep bug |
 
 ### ⭐ The DSDT is reusable
 
-[`acpi/DSDT-HP-dv5-1170el-F21.aml`](acpi/DSDT-HP-dv5-1170el-F21.aml) (with its decompiled source) moves the HPET timer interrupt to GSI 23. With it the Mac OS X installer stopped freezing on the tested machine (the exact mechanism is a hypothesis: an HPET/USB interrupt conflict). It is useful on its own, in **other Hackintosh, Clover, OpenCore or Linux projects** for the same machine family. Details in [docs/ACPI.md](docs/ACPI.md).
+[`acpi/DSDT-HP-dv5-1170el-F21.aml`](acpi/DSDT-HP-dv5-1170el-F21.aml) (with its decompiled source) moves the HPET timer interrupt to GSI 23. With it the Mac OS X installer stopped freezing on the tested machine (the exact mechanism is a hypothesis: an HPET/USB interrupt conflict). It also corrects [an HP BIOS error that made the laptop hang when going to sleep](docs/HP-BIOS-USB-SLEEP-BUG.md). It is useful on its own, in **other Hackintosh, Clover, OpenCore or Linux projects** for the same machine family. Details in [docs/ACPI.md](docs/ACPI.md).
 
 ## ⚠️ Known limitations
 
-* **Sleep and wake do not work** (cause not found).
+* The **sleep fix** was verified on the same laptop with OS X 10.7.5; the retest on 10.6.8 is still to be done.
 * Only the **dv5-1170el, BIOS F.21**, build **10J4026** (10.6.6) and Combo **10.6.8 (10K549)** were tested, with the 64-bit kernel.
 * The battery is untested (the test unit had no battery fitted).
 

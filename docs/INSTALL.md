@@ -108,6 +108,6 @@ If the internal disk does not boot without the stick, see [TROUBLESHOOTING.md](T
 
 **Remote help.** The stick carries `startsshinstaller.sh` on DV5DATA. It never starts by itself. If someone is helping you remotely, create `DV5DATA/dv5-ssh/authorized_keys` with their public key and run the script from the installer's Terminal: it starts a temporary SSH server that accepts only that key. Use it only with someone you trust.
 
-**Known limits.** Sleep and wake do not work; the battery is untested; only one machine and one BIOS were tested. See the README.
+**Known limits.** The battery is untested; the sleep fix was verified on this laptop with OS X 10.7.5 and still has to be retested on 10.6.8 ([details](HP-BIOS-USB-SLEEP-BUG.md)); only one machine and one BIOS were tested. See the README.
 
 **Something went wrong?** [TROUBLESHOOTING.md](TROUBLESHOOTING.md) lists the problems seen so far and what to do.
