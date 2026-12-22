@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+* Wi-Fi driver replaced by `WiFiHpDV5Intel5XXXWithButton` 2.0.0. **Not retested** on 10.6.8.
+* `postinstalldv5.sh` moves any other driver for the Wi-Fi card (PCI 8086:4237) from the Extensions folder to its rollback folder.
 * Initial public-oriented rewrite of a private prototype that installed Mac OS X 10.6.6 and 10.6.8 on an HP Pavilion dv5-1170el on 2026-12-20.
 * Installer-side scripts translated to English with the logic unchanged.
 * New independent Linux script `makeusb.sh` (interactive device choice, bundled official Clover with SHA-256 verification, no Apple files). Tested end to end on an HP Pavilion dv5-1170el.

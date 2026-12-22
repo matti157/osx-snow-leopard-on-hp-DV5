@@ -5,7 +5,8 @@
 # Usage: scripts/linux/fetchkexts.sh OUTPUT_DIR [--ps2-zip FILE] [--jmicron-archive FILE]
 #
 # Downloaded automatically (each archive is checked against a pinned SHA-256 first):
-#   AirportItlwm 1.0.1  (this project's release)   FakeSMC, ACPISensors, CPUSensors, GPUSensors (HWSensors 6.0.1082)
+#   WiFiHpDV5Intel5XXXWithButton 2.0.0  (this project's release)
+#   FakeSMC, ACPISensors, CPUSensors, GPUSensors (HWSensors 6.0.1082)
 #   VoodooHDA 2.8.9                                ACPIBatteryManager (RehabMan, 2013-1205)
 # NOT downloadable automatically - supply the archive yourself:
 #   --ps2-zip FILE          RehabMan-Voodoo-2018-1008.zip (the original download site is gone)
@@ -40,10 +41,11 @@ check_file() { # check_file FILE SHA256
   echo "$2  $1" | sha256sum -c --status || die "SHA-256 mismatch for $1"
 }
 
-# --- AirportItlwm (project release) ---
-fetch 'https://github.com/matti157/hp-dv5-osx-intel-wifi-airport-with-touch-button/releases/download/v1.0.1/AirportItlwm-1.0.1-SnowLeopard-10.6.8.zip' \
-  749a819743ab481506be13e0a6431f8b0e616267d6f2cfb8bfe7e416a1c2af97 "$TMP/airport.zip"
-unzip -q -o "$TMP/airport.zip" 'AirportItlwm.kext/*' -d "$OUT"
+# --- WiFiHpDV5Intel5XXXWithButton (project release) ---
+fetch 'https://github.com/matti157/hp-dv5-osx-intel-wifi-airport-with-touch-button/releases/download/v2.0.0/WiFiHpDV5Intel5XXXWithButton-2.0.0.zip' \
+  b2fe46d0e400a049fee8e4226d6daa0ea6376b25f9bfd6688ed0bf9dd45e7b00 "$TMP/wifi.zip"
+unzip -q -o "$TMP/wifi.zip" 'WiFiHpDV5Intel5XXXWithButton-2.0.0/dist/SnowLeopard-10.6.8/WiFiHpDV5Intel5XXXWithButton.kext/*' -d "$TMP/wifi"
+rm -rf "$OUT/WiFiHpDV5Intel5XXXWithButton.kext"; mv "$TMP/wifi/WiFiHpDV5Intel5XXXWithButton-2.0.0/dist/SnowLeopard-10.6.8/WiFiHpDV5Intel5XXXWithButton.kext" "$OUT/"
 
 # --- VoodooHDA 2.8.9 ---
 fetch 'https://sourceforge.net/projects/voodoohda/files/VoodooHDA.kext-289.zip/download' \

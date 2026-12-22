@@ -140,7 +140,7 @@ if [ "$COMBO_SHA" != "$TESTED_COMBO_SHA256" ]; then
 fi
 
 info "Checking the kexts"
-for k in FakeSMC VoodooPS2Controller VoodooHDA ACPIBatteryManager ACPISensors CPUSensors GPUSensors JMicronSDHC AirportItlwm; do
+for k in FakeSMC VoodooPS2Controller VoodooHDA ACPIBatteryManager ACPISensors CPUSensors GPUSensors JMicronSDHC WiFiHpDV5Intel5XXXWithButton; do
   [ -f "$KEXT_DIR/$k.kext/Contents/Info.plist" ] || die "missing kext in $KEXT_DIR: $k.kext"
 done
 [ -z "$(find "$KEXT_DIR" -type l -print -quit)" ] || die "kext directory contains symbolic links; remove them"
@@ -346,7 +346,7 @@ unmount_auto "$P3"
 mount -t vfat -o rw "$P3" "$M3"; MOUNTS+=("$M3")
 mkdir -p "$M3/UPDATE-10.6.8" "$M3/KEXT"
 cp --no-preserve=ownership "$COMBO" "$M3/UPDATE-10.6.8/MacOSXUpdCombo10.6.8.pkg"
-for k in FakeSMC VoodooPS2Controller VoodooHDA ACPIBatteryManager ACPISensors CPUSensors GPUSensors JMicronSDHC AirportItlwm; do copy_kext "$k" "$M3/KEXT"; done
+for k in FakeSMC VoodooPS2Controller VoodooHDA ACPIBatteryManager ACPISensors CPUSensors GPUSensors JMicronSDHC WiFiHpDV5Intel5XXXWithButton; do copy_kext "$k" "$M3/KEXT"; done
 cp "$INST/installdv5.sh" "$INST/postinstalldv5.sh" "$INST/prepareefi.py" "$M3/"
 cp "$INST/startsshinstaller.sh" "$M3/"   # optional remote assistance, never started automatically
 # Clover for the INTERNAL disk (boot7 + installed-system configuration)
