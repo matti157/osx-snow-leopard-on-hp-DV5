@@ -19,7 +19,7 @@ Everything you need to go from nothing to **Mac OS X 10.6.8 on an HP Pavilion dv
 
 | What | Notes |
 | --- | --- |
-| The files of this repository | Download the ZIP from GitHub or `git clone`. |
+| The files of this repository | Download the *Source code (zip)* of the [latest release](https://github.com/matti157/osx-snow-leopard-on-hp-DV5/releases/latest) and unpack it, or use `git clone`. |
 | The **ISO** of the Snow Leopard install DVD | Tested: *Mac OS X 10.6.6, build 10J4026*. Make it from your own DVD, or for speed use an existing backup copy: [Internet Archive](https://archive.org/details/691-6752-A2ZiMac._Mac_OS_X_Install_DVD._Mac_OS_v10.6.6._Disc_v1.0_DVD_DL) (an 8 GB `.iso`) or [Macintosh Repository](https://www.macintoshrepository.org/21268-mac-os-x-10-6-6-disc-1-0-imac-691-6752-a-2z-dvd-dl-). These are third-party sites, not part of this project: use them only if you own a legitimate copy. The Internet Archive ISO is the one used for the successful test. |
 | Apple's **Mac OS X v10.6.8 Update Combo** | Download it from Apple: <https://support.apple.com/en-us/106449>. Use the `.dmg` exactly as downloaded. |
 | A **USB stick of 16 GB or more** | Everything on it will be erased. A stick freshly formatted with a single partition is the easiest to identify (see the tip below). |

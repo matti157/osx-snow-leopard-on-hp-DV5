@@ -1,8 +1,8 @@
 # Changelog
 
-## Unreleased: stick rework
+## 1.0.0 (2026-12-26)
 
-Tested on the laptop with 10.6.8 (2026-12-26).
+First release, tested on the laptop with 10.6.8.
 
 * Installation in one pass: the installer applies the 10.6.8 Combo Update, its X11 part, the drivers and Clover by itself (`OSInstall.collection`); no second boot from the stick and no Terminal. The recovery after a failed last step (`installdv5.sh`) was tried in a virtual machine only.
 * `makeusb.sh` builds the three partitions as files (in `/var/tmp` by default), writes them and reads them back without ever mounting the stick. It saves a manifest (`dv5-stick.manifest`); `--verify` compares a used stick with it. New options: `--image`, `--manifest`, `--workdir`, `--clover-log`, `--authorized-keys`.
@@ -15,7 +15,7 @@ Tested on the laptop with 10.6.8 (2026-12-26).
 * The internal-disk step saves the previous `/boot` and `EFI/CLOVER` in its rollback folder before replacing them.
 * Added `tools/checkimage.py`, `tests/test_dependencies.sh` and license texts in `licenses/`.
 
-## Unreleased: earlier changes
+## Before 1.0.0
 
 * **Sleep hang fixed**: the HP BIOS declares the sixth USB 1.1 controller (`UHC5`) at PCI address 1A.2, but the hardware is at 1D.3. The DSDT now has the right address. Verified on the dv5-1170el with OS X 10.7.5 (sleep, wake by power button and by timer); on 10.6.8 (2026-12-26) sleep and wake by power button. See `docs/HP-BIOS-USB-SLEEP-BUG.md`.
 * Wi-Fi driver replaced by `WiFiHpDV5Intel5XXXWithButton` 2.0.0. Retested on 10.6.8 (2026-12-26).
@@ -26,4 +26,4 @@ Tested on the laptop with 10.6.8 (2026-12-26).
 * Bundled the nine tested kexts and the patched DSDT. MIT license for the project's own files.
 * Added `fetchkexts.sh`, checksum manifests, and documentation.
 * `makeusb.sh` rewrites the CHS fields of the MBR partition table for a 255 x 63 geometry (new `fat_boot.py fix-mbr-chs`). With the 64 x 32 geometry written by `sfdisk` the HP dv5 BIOS did not boot the stick. Tested on the dv5 on 2026-12-20 by patching a stick made with `makeusb.sh`.
-* Clover auto-boot: the installer stick starts *Mac OS X Install DVD* after 20 s; the internal disk starts *Macintosh HD* after 5 s (`DefaultVolume` set by name). **Untested** on hardware.
+* Clover auto-boot: the installer stick starts *Mac OS X Install DVD* after 20 s; the internal disk starts *Macintosh HD* after 5 s (`DefaultVolume` set by name). The automatic start of the internal disk was confirmed on the laptop on 2026-12-26.
