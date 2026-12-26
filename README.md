@@ -32,7 +32,7 @@ Tested on one machine: **HP Pavilion dv5-1170el, BIOS F.21** (Intel CPU + NVIDIA
 **You download only three things:** this repository, the Snow Leopard install DVD **ISO**, and Apple's **10.6.8 Combo Update**.
 
 1. 📥 **Get the files.**
-   * This repository (`git clone` or the ZIP).
+   * This project: the *Source code (zip)* of the [latest release](https://github.com/matti157/osx-snow-leopard-on-hp-DV5/releases/latest), or `git clone`.
    * The ISO of the original *Mac OS X Snow Leopard 10.6.6* install DVD (tested build 10J4026). Make it from your own DVD, or for speed use an existing backup copy: [Internet Archive](https://archive.org/details/691-6752-A2ZiMac._Mac_OS_X_Install_DVD._Mac_OS_v10.6.6._Disc_v1.0_DVD_DL) or [Macintosh Repository](https://www.macintoshrepository.org/21268-mac-os-x-10-6-6-disc-1-0-imac-691-6752-a-2z-dvd-dl-) (third-party sites, use only if you own a legitimate copy).
    * Apple's [Mac OS X v10.6.8 Update Combo](https://support.apple.com/en-us/106449) (the `.dmg` as downloaded).
 2. 💾 **Build the stick** on a Linux PC with a **16 GB or larger USB stick** (it will be erased) and about 12 GB of free disk space. Run with `sudo`, the script installs missing programs itself with apt, pacman or dnf ([details](docs/INSTALL.md#2-prepare-your-linux-pc)):
