@@ -52,7 +52,7 @@ It is already in [`acpi/DSDT-HP-dv5-1170el-F21.aml`](../acpi/DSDT-HP-dv5-1170el-
 * **Finding it.** A temporary diagnostic kext copied the kernel log to a part of RAM that the system does not use, then did a warm restart when sleep got stuck. The log survived the restart and showed the one driver call that never returned.
 * **Cross-check.** Removing only the 1D.3 driver instance from the running system was enough to make sleep and wake work, with the old DSDT.
 * **Final test** (2026-12-23, dv5-1170el, BIOS F.21, OS X 10.7.5, corrected DSDT, default `hibernatemode`): all six controllers are `"Built-in"`, the laptop slept for two minutes, woke up at the scheduled time and the network came back. In the cross-check it also woke with the power button, with display, keyboard, touchpad, USB mouse, audio and Wi-Fi working.
-* **Still to do:** the same test on Mac OS X 10.6.8. The hang there happened at the same stage and the DSDT is the same, so the same result is expected.
+* **Mac OS X 10.6.8** (2026-12-26, same laptop and DSDT): the laptop went to sleep and woke with the power button, 2 times out of 2, and the user reported everything working. Wake by timer was not tested.
 
 ## Does it affect other models?
 

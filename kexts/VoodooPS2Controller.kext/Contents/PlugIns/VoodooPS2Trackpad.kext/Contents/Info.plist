@@ -48,6 +48,8 @@
 			<string>org.rehabman.voodoo.driver.PS2Trackpad</string>
 			<key>IOClass</key>
 			<string>ApplePS2ALPSGlidePoint</string>
+			<key>LocationID</key>
+			<integer>1004</integer>
 			<key>IOProbeScore</key>
 			<integer>1500</integer>
 			<key>IOProviderClass</key>
@@ -111,6 +113,8 @@
 			<string>org.rehabman.voodoo.driver.PS2Trackpad</string>
 			<key>IOClass</key>
 			<string>ApplePS2SentelicFSP</string>
+			<key>LocationID</key>
+			<integer>1005</integer>
 			<key>IOProbeScore</key>
 			<integer>5500</integer>
 			<key>IOProviderClass</key>
@@ -230,6 +234,8 @@
 			<string>HIDTrackpadScrollAcceleration</string>
 			<key>IOClass</key>
 			<string>ApplePS2SynapticsTouchPad</string>
+			<key>LocationID</key>
+			<integer>1003</integer>
 			<key>IOProbeScore</key>
 			<integer>6000</integer>
 			<key>IOProviderClass</key>

@@ -71,6 +71,11 @@ if [ -n "$PS2_ZIP" ]; then
   check_file "$PS2_ZIP" fa32a965ceb494d5616fd2350d3ed0ebad123fe186dbfbde929871d980066eb6
   unzip -q -o "$PS2_ZIP" 'Release/VoodooPS2Controller.kext/*' -d "$TMP/ps2"
   rm -rf "$OUT/VoodooPS2Controller.kext"; mv "$TMP/ps2/Release/VoodooPS2Controller.kext" "$OUT/"
+  # the three plug-in Info.plist files of this repository add the LocationID keys (binaries unchanged)
+  for k in Keyboard Mouse Trackpad; do
+    p=VoodooPS2Controller.kext/Contents/PlugIns/VoodooPS2$k.kext/Contents/Info.plist
+    [ "$ROOT/kexts/$p" -ef "$OUT/$p" ] || cp "$ROOT/kexts/$p" "$OUT/$p"
+  done
 fi
 if [ -n "$JM_ARCHIVE" ]; then
   check_file "$JM_ARCHIVE" 9e864672dd076f59d782e1ecfa6c67af431fb0c75407c35ad148dd7cd1b6379e

@@ -3,10 +3,10 @@
 # Usage: bash /Volumes/DV5DATA/postinstalldv5.sh
 set -e
 umask 022
-TARGET="/Volumes/Macintosh HD"
+TARGET="${DV5_TARGET:-/Volumes/Macintosh HD}"
 # In the installer environment / and /tmp are read-only (the only writable space is 512 KB RAM disks).
 # bash writes here-documents (<<) to a temporary file, so use /private/tmp on Macintosh HD.
-export TMPDIR="/Volumes/Macintosh HD/private/tmp"
+export TMPDIR="$TARGET/private/tmp"
 mkdir -p "$TMPDIR" 2>/dev/null || true
 DATA="/Volumes/DV5DATA"
 EXT="$TARGET/System/Library/Extensions"
@@ -23,7 +23,7 @@ command -v diskutil >/dev/null 2>&1 || { echo "diskutil is missing from the inst
 SYNC=$(command -v sync || true)
 [ -n "$SYNC" ] || SYNC="$TARGET/bin/sync"
 [ -x "$SYNC" ] || { echo "sync is not available: nothing was changed"; exit 1; }
-diskutil info -plist "$TARGET" | run_python -c 'import plistlib,sys; d=plistlib.readPlistFromString(sys.stdin.read()); expected="/Volumes/Macintosh HD"; assert d.get("MountPoint")==expected and d.get("VolumeName")=="Macintosh HD", "The volume must be Macintosh HD mounted at /Volumes/Macintosh HD"; assert not d.get("ReadOnlyVolume"), "Target volume is read-only"; print("Volume mounted:",d.get("DeviceIdentifier"))' || exit 1
+diskutil info -plist "$TARGET" | run_python -c 'import plistlib,sys; d=plistlib.readPlistFromString(sys.stdin.read()); expected=sys.argv[1]; assert d.get("MountPoint")==expected, "Not a mounted volume: "+expected; assert not d.get("ReadOnlyVolume"), "Target volume is read-only"; print("Volume mounted:",d.get("DeviceIdentifier"))' "$TARGET" || exit 1
 KEXTS="FakeSMC VoodooPS2Controller VoodooHDA ACPIBatteryManager ACPISensors CPUSensors GPUSensors JMicronSDHC WiFiHpDV5Intel5XXXWithButton"
 for k in $KEXTS; do
   [ -f "$DATA/KEXT/$k.kext/Contents/Info.plist" ] || { echo "Missing kext: $k.kext"; exit 1; }
@@ -209,4 +209,4 @@ print('x86_64 cache verified' + ('' if not missing else ' (with missing kexts, s
 PY
 "$SYNC"
 echo "DV5 POST-INSTALL FINISHED: kexts and cache are prepared; the first boot is still the real test."
-echo "Keep this output; do not reboot until the next step (installdv5.sh) has completed."
+echo "Next step: Clover on the internal disk (installdv5.sh goes on by itself)."
