@@ -66,11 +66,11 @@
 		<key>#Arguments</key>
 		<string>-v verbose boot; arch=x86_64 forces the 64-bit kernel (the project's kexts are x86_64 only); npci=0x3000 is the boot argument used on the tested laptop</string>
 		<key>#Debug</key>
-		<string>Debug=true writes the Clover log line by line (slower boot). It is kept on because Debug=false with boot6 produced an X64 exception 0E right after Enter (see docs/TROUBLESHOOTING.md)</string>
+		<string>Debug=false: Clover opens no log and writes nothing to the stick while booting. config-debug.plist has it on</string>
 		<key>Arguments</key>
 		<string>-v arch=x86_64 npci=0x3000</string>
 		<key>Debug</key>
-		<true/>
+		<false/>
 		<key>DefaultVolume</key>
 		<string>Mac OS X Install DVD</string>
 		<key>Legacy</key>

@@ -52,6 +52,8 @@
 			<string>HIDTrackpadScrollAcceleration</string>
 			<key>IOClass</key>
 			<string>ApplePS2Mouse</string>
+			<key>LocationID</key>
+			<integer>1002</integer>
 			<key>IOProviderClass</key>
 			<string>ApplePS2MouseDevice</string>
 			<key>Platform Profile</key>

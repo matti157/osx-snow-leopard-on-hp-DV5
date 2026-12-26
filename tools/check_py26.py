@@ -7,7 +7,8 @@ Snow Leopard ships Python 2.6. This script is NOT a replacement for running the 
   1. parses the source with lib2to3 (the Python 2 grammar), which catches syntax errors, and
   2. flags constructs that exist only in Python 2.7+ (dict/set comprehensions, set literals,
      auto-numbered '{}' in str.format, 'with a, b:', and a few 2.7-only library calls).
-For .sh files, the Python code of every here-document ending in PY is checked.
+For .sh files, the Python code of every here-document ending in PY and of every run_python -c '...'
+one-liner is checked.
 Needs Python < 3.13 (lib2to3).
 """
 import io
@@ -16,8 +17,12 @@ import sys
 import warnings
 
 warnings.simplefilter('ignore')
-from lib2to3 import pygram, pytree          # noqa: E402
-from lib2to3.pgen2 import driver, token, tokenize  # noqa: E402
+try:
+    from lib2to3 import pygram, pytree          # noqa: E402
+    from lib2to3.pgen2 import driver, token, tokenize  # noqa: E402
+except ImportError:
+    sys.stderr.write('check_py26.py: lib2to3 is not available: run it with Python 3.12 or older\n')
+    sys.exit(2)
 
 BAD_TEXT = [
     (r'\.format\(', None),   # handled separately
@@ -35,7 +40,10 @@ def blocks(path):
     if path.endswith('.py'):
         return [(path, text)]
     out = re.findall(r"<<'PY'\n(.*?)\nPY\n", text, re.S)
-    return [('%s [python block %d]' % (path, i + 1), b + '\n') for i, b in enumerate(out)]
+    found = [('%s [python block %d]' % (path, i + 1), b + '\n') for i, b in enumerate(out)]
+    found += [('%s [python -c, line %d]' % (path, text.count('\n', 0, m.start()) + 1), m.group(1) + '\n')
+              for m in re.finditer(r"\brun_python -c '([^']*)'", text)]
+    return found
 
 
 def check(name, src):

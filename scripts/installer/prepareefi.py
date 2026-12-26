@@ -16,7 +16,7 @@ import subprocess
 import sys
 import tempfile
 
-TARGET = '/Volumes/Macintosh HD'
+TARGET = os.environ.get('DV5_TARGET') or '/Volumes/Macintosh HD'
 SOURCE = '/Volumes/DV5DATA/CLOVER-INTERNAL'
 MARKER = 'EFI-DV5-READY.txt'
 
@@ -62,7 +62,13 @@ def run_python_check(check_only=False):
     import re
     match = re.match(r'^(disk[0-9]+)s[0-9]+$', ident)
     if not match:
-        fail('unexpected device identifier for Macintosh HD: ' + ident)
+        fail('unexpected device identifier for %s: %s' % (TARGET, ident))
+    # one-pass runs without anyone reading the target line first: never touch an external disk
+    if os.environ.get('DV5_AUTO'):
+        bus = info.get('BusProtocol', '')
+        print('Disk bus: %s' % bus)
+        if bus in ('USB', 'FireWire', 'Disk Image'):
+            fail('%s is not an internal disk (%s): Clover is not written automatically' % (TARGET, bus))
     whole = match.group(1)
     efi = whole + 's1'
     if not os.path.exists('/dev/' + efi):
@@ -225,7 +231,13 @@ def prepare(whole, efi):
         info = diskutil_info(mount_dir)
         if info.get('DeviceIdentifier') != efi or info.get('ReadOnlyVolume'):
             fail('EFI volume mounted unexpectedly or read-only')
-        # re-run: replaces an existing Clover (removing /boot frees the same clusters)
+        # re-run: replaces an existing Clover (removing /boot frees the same clusters). The whole
+        # folder goes, so that no driver of an older version stays in drivers/BIOS
+        # (docs/CLOVER-LOADIMAGE-BUG.md). The previous files are saved in the rollback folder first.
+        if os.path.isfile(os.path.join(mount_dir, 'boot')):
+            copy_tree(os.path.join(mount_dir, 'boot'), os.path.join(rollback, 'previous-boot'))
+        if os.path.isdir(os.path.join(mount_dir, 'EFI', 'CLOVER')):
+            copy_tree(os.path.join(mount_dir, 'EFI', 'CLOVER'), os.path.join(rollback, 'previous-CLOVER'))
         if os.path.exists(os.path.join(mount_dir, 'boot')):
             os.remove(os.path.join(mount_dir, 'boot'))
         if os.path.isdir(os.path.join(mount_dir, 'EFI', 'CLOVER')):

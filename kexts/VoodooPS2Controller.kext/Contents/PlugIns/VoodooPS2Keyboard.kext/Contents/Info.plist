@@ -48,6 +48,8 @@
 			<string>org.rehabman.voodoo.driver.PS2Keyboard</string>
 			<key>IOClass</key>
 			<string>ApplePS2Keyboard</string>
+			<key>LocationID</key>
+			<integer>1001</integer>
 			<key>IOProviderClass</key>
 			<string>ApplePS2KeyboardDevice</string>
 			<key>Platform Profile</key>
