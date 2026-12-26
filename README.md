@@ -69,7 +69,19 @@ Probably compatible with the other **dv5 laptops with Intel CPU + NVIDIA graphic
 
 ### ⭐ The DSDT is reusable
 
-[`acpi/DSDT-HP-dv5-1170el-F21.aml`](acpi/DSDT-HP-dv5-1170el-F21.aml) (with its decompiled source) moves the HPET timer interrupt to GSI 23. With it the Mac OS X installer stopped freezing on the tested machine (the exact mechanism is a hypothesis: an HPET/USB interrupt conflict). It also corrects [an HP BIOS error that made the laptop hang when going to sleep](docs/HP-BIOS-USB-SLEEP-BUG.md). It is useful on its own, in **other Hackintosh, Clover, OpenCore or Linux projects** for the same machine family. Details in [docs/ACPI.md](docs/ACPI.md).
+The DSDT is the table where the BIOS describes the hardware to the operating system. Some parts of HP's version do not suit OS X, so [this one](acpi/DSDT-HP-dv5-1170el-F21.aml) ([source](acpi/DSDT-HP-dv5-1170el-F21.dsl)) changes four things:
+
+| Change | Why |
+| --- | --- |
+| Sixth USB 1.1 controller at its real address | Fixes the hang when going to sleep, [an HP BIOS error](docs/HP-BIOS-USB-SLEEP-BUG.md) |
+| Timer (HPET) on interrupt 23 | The Mac OS X installer stopped freezing (the exact reason is a hypothesis) |
+| Graphics card renamed `GFX0` | OS X can manage its power |
+| Battery values split into single bytes | OS X can read them (untested: the laptop has no battery) |
+
+* **Same laptop, BIOS F.21 and 4 GB of RAM?** You can use the file as it is, even without this project.
+* **Another model, BIOS or amount of RAM?** Do not load it blindly. Take only the change you need into your own table.
+
+**[The DSDT, explained](docs/ACPI.md)** shows each change, how to reuse it, and what the other parts of the table do.
 
 ## ⚠️ Known limitations
 
